@@ -1,4 +1,4 @@
-# HivePlan 
+# HivePlan 🐝
 
 ## Gerencie seus compromissos com facilidade!
 

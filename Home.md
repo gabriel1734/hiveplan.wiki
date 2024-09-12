@@ -1,12 +1,26 @@
- _**HivePlan**_ é um aplicativo para gerenciar seus compromissos de forma fácil e intuitiva. Crie eventos, defina lembretes e mantenha sua agenda sempre organizada, tudo em um só lugar.
+# HivePlan 
 
-- [Casos de Uso](https://github.com/gabriel1734/hiveplan/wiki/Casos-de-uso)
-- [Diagramas de Classe](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Classe)
-- [Diagramas de Sequencia](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Sequencia)
-- [Diagrama Relacional](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-Relacional)
-- [Requisitos](https://github.com/gabriel1734/hiveplan/wiki/Requisitos)
+## Gerencie seus compromissos com facilidade!
+
+**HivePlan** é um aplicativo web intuitivo que te ajuda a organizar sua vida. Crie eventos, defina lembretes e visualize sua agenda de forma clara e eficiente.
+
+### Principais Funcionalidades:
+* **Criação de eventos:** Adicione novos eventos com data, hora e descrição.
+* **Lembretes personalizados:** Receba notificações antes de seus eventos.
+* **Visualização da agenda:** Veja seus eventos em um calendário interativo.
+
+### Tecnologias Utilizadas:
+* **Front-end:** 
+* **Back-end:** 
+* **Banco de dados:** 
 
 
+[Imagem da interface do aplicativo]
 
-
+### Documentação
+* **Casos de Uso:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Casos-de-uso)
+* **Diagramas de Classe:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Classe)
+* **Diagramas de Sequência:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Sequencia)
+* **Diagrama Relacional:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-Relacional)
+* **Requisitos:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Requisitos)
 

@@ -2,7 +2,7 @@
 
 ## Gerencie seus compromissos com facilidade!
 
-**HivePlan** é um aplicativo web intuitivo que te ajuda a organizar sua vida. Crie eventos, defina lembretes e visualize sua agenda de forma clara e eficiente.
+**HivePlan** é um aplicativo intuitivo que te ajuda a organizar sua vida. Crie eventos, defina lembretes e visualize sua agenda de forma clara e eficiente.
 
 ### Principais Funcionalidades:
 * **Criação de eventos:** Adicione novos eventos com data, hora e descrição.

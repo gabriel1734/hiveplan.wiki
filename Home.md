@@ -18,6 +18,7 @@
 [Imagem da interface do aplicativo]
 
 ### Documentação
+* **Dicionário de dados e Diagrama de relacionamentos:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Dicionário-de-dados-e-Diagrama-de-relacionamentos)
 * **Casos de Uso:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Casos-de-uso)
 * **Diagramas de Classe:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Classe)
 * **Diagramas de Sequência:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Sequencia)

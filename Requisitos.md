@@ -35,7 +35,7 @@ Atualização da agenda: A agenda do profissional e do cliente deve ser atualiza
 ![image](https://github.com/user-attachments/assets/3edd31e0-12e3-4770-be2b-5b1abee6472c)
 
 
-# Requisito Funcional 02: Painel de Controle
+# Requisito Funcional 02: exibir agendamento ao Painel 
 
 ## Função: 
 - interface principal contendo atalho para todas as outras aplicações de forma fácil e intuitiva para o usuário

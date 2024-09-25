@@ -7,6 +7,8 @@
 ### Principais Funcionalidades:
 * **Criação de eventos:** Adicione novos eventos com data, hora e descrição.
 * **Lembretes personalizados:** Receba notificações antes de seus eventos.
+
+***
 * **Visualização da agenda:** Veja seus eventos em um calendário interativo.
 
 ### Tecnologias Utilizadas:

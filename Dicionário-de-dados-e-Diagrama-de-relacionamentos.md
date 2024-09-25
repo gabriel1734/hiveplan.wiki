@@ -45,3 +45,5 @@ erDiagram
 ```
 ## Relacionamentos
 - A tabela `dboAgendamentos` possui um relacionamento com a tabela `dboTipoAgendamento` através da coluna `tipoAgendamento`, que é uma chave estrangeira referenciando o `id` na tabela `dboTipoAgendamento`.
+
+>Kéven Chales Pereira

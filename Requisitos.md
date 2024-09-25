@@ -32,6 +32,8 @@ Atualização da agenda: A agenda do profissional e do cliente deve ser atualiza
 
 ## Efeitos Colaterais:
 - A capacidade de armazenamento do banco de dados pode ser consumida com a inserção de novos registros.
+![image](https://github.com/user-attachments/assets/3edd31e0-12e3-4770-be2b-5b1abee6472c)
+
 
 # Requisito Funcional 02: Painel de Controle
 

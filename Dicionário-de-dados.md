@@ -20,5 +20,28 @@
 | `nomeTipo`           | TEXT          | Nome do tipo de agendamento (ex: "Consulta", "Serviço").   |
 | `descricao`          | TEXT          | Descrição adicional do tipo de agendamento (opcional).      |
 
+
+# Diagrama de relacionamentos
+```mermaid
+erDiagram
+    dboAgendamentos {
+        INTEGER id PK
+        TEXT nomeCliente
+        TEXT telCliente
+        TEXT dataAgendamento
+        TEXT horaAgendamento
+        INTEGER tipoAgendamento FK
+        TEXT descricao
+    }
+
+    dboTipoAgendamento {
+        INTEGER id PK
+        TEXT nomeTipo
+        TEXT descricao
+    }
+
+    dboAgendamentos ||--o{ dboTipoAgendamento : "tipoAgendamento"
+
+```
 ## Relacionamentos
 - A tabela `dboAgendamentos` possui um relacionamento com a tabela `dboTipoAgendamento` através da coluna `tipoAgendamento`, que é uma chave estrangeira referenciando o `id` na tabela `dboTipoAgendamento`.

@@ -27,5 +27,5 @@
 * **Casos de Uso:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Casos-de-uso)
 * **Diagramas de Classe:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Classe)
 * **Diagramas de Sequência:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Diagrama-de-Sequencia)
-* **Requisitos:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Requisitos)
+* **Requisitos:** [Acesse aqui](https://github.com/gabriel1734/hiveplan/wiki/Requisitos) .
 

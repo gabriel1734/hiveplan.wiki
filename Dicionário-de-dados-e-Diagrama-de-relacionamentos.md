@@ -1,24 +1,51 @@
 # Dicionário de Dados
 
-## Tabela: `dboAgendamentos`
+## dboAgendamento
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
+| nomeCliente        | TEXT      | NOT NULL                                   |
+| telCliente         | TEXT      | NOT NULL                                   |
+| dataAgendamento    | TEXT      | NOT NULL                                   |
+| horaAgendamento    | TEXT      | NOT NULL                                   |
+| atendimento        | NUMERIC   |                                            |
+| descricao          | TEXT      |                                            |
 
-| Nome da Coluna       | Tipo de Dados | Descrição                                                    |
-|----------------------|---------------|-------------------------------------------------------------|
-| `id`                 | INTEGER       | Identificador único do agendamento (chave primária, autoincremento). |
-| `nomeCliente`        | TEXT          | Nome do cliente que fez o agendamento.                     |
-| `telCliente`         | TEXT          | Número de telefone do cliente.                              |
-| `dataAgendamento`    | TEXT          | Data do agendamento (formato sugerido: YYYY-MM-DD).       |
-| `horaAgendamento`    | TEXT          | Hora do agendamento (formato sugerido: HH:MM).            |
-| `tipoAgendamento`    | INTEGER       | Identificador do tipo de agendamento (chave estrangeira).  |
-| `descricao`          | TEXT          | Descrição adicional do agendamento (opcional).             |
+## dboServico
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
+| nome               | TEXT      | NOT NULL                                   |
+| descricao          | TEXT      |                                            |
+| favorito           | NUMERIC   |                                            |
 
-## Tabela: `dboTipoAgendamento`
+## dboColaborador
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
+| nome               | TEXT      | NOT NULL                                   |
 
-| Nome da Coluna       | Tipo de Dados | Descrição                                                    |
-|----------------------|---------------|-------------------------------------------------------------|
-| `id`                 | INTEGER       | Identificador único do tipo de agendamento (chave primária, autoincremento). |
-| `nomeTipo`           | TEXT          | Nome do tipo de agendamento (ex: "Consulta", "Serviço").   |
-| `descricao`          | TEXT          | Descrição adicional do tipo de agendamento (opcional).      |
+## dboColaboradorServico
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| codColaborador     | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboColaborador ON DELETE SET DEFAULT |
+| codServico         | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboServico ON DELETE SET DEFAULT     |
+| favorito           | NUMERIC   |                                            |
+| **PRIMARY KEY**    |           | (codColaborador, codServico)               |
+
+## dboAgendamentoServico
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| codAgendamento     | INTEGER   | NOT NULL, FOREIGN KEY REFERENCES dboAgendamento |
+| codServico         | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboServico ON DELETE SET DEFAULT     |
+| **PRIMARY KEY**    |           | (codAgendamento, codServico)               |
+
+## dboAgendamentoColaborador
+| Coluna            | Tipo      | Restrições                                 |
+|--------------------|-----------|--------------------------------------------|
+| codAgendamento     | INTEGER   | NOT NULL, FOREIGN KEY REFERENCES dboAgendamento |
+| codColaborador     | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboColaborador ON DELETE SET DEFAULT   |
+| **PRIMARY KEY**    |           | (codAgendamento, codColaborador)           |
 
 
 # Diagrama de relacionamentos

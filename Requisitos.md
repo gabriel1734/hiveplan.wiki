@@ -60,8 +60,6 @@ Ao iniciar o aplicativo, o usuário é recebido pela tela inicial, com uma visã
 ## RNF01:
 - O aplicativo deve ser compatível com dispositivos móveis com sistema operacional iOS 15.8.3 ou superior e Android 9 Pie ou superior.
 
-## RNF02:
-- O tempo máximo de execução para qualquer funcionalidade do aplicativo é de 10 segundos.
 
-## RNF03:
+## RNF02:
 - Não é necessária conexão com a internet para o funcionamento completo do aplicativo.

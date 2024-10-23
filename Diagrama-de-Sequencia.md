@@ -3,5 +3,6 @@
 
 
 # Requisito Funcional 02- Exibir agendamento ao painel 
-![image](https://github.com/user-attachments/assets/6b7cd225-e623-4c62-baea-083374824006)
+![image](https://github.com/user-attachments/assets/09cfcf07-0cf3-447d-88ea-f74afc687b4a)
+
 

@@ -1,76 +1,93 @@
-# Dicionário de Dados
+# Dicionário de Dados - Sistema de Agendamento
 
-## dboAgendamento
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
-| nomeCliente        | TEXT      | NOT NULL                                   |
-| telCliente         | TEXT      | NOT NULL                                   |
-| dataAgendamento    | TEXT      | NOT NULL                                   |
-| horaAgendamento    | TEXT      | NOT NULL                                   |
-| atendimento        | NUMERIC   |                                            |
-| descricao          | TEXT      |                                            |
+## Tabelas
 
-## dboServico
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
-| nome               | TEXT      | NOT NULL                                   |
-| descricao          | TEXT      |                                            |
-| favorito           | NUMERIC   |                                            |
+### dboAgendamento
+* **id:** INTEGER (PRIMARY KEY, AUTOINCREMENT) - Identificador único do agendamento
+* **nomeCliente:** TEXT - Nome completo do cliente
+* **telCliente:** TEXT - Telefone de contato do cliente
+* **dataAgendamento:** TEXT - Data do agendamento (formato: AAAA-MM-DD)
+* **horaAgendamento:** TEXT - Hora do agendamento (formato: HH:MM)
+* **atendimento:** NUMERIC (0 ou 1) - Indica se o atendimento foi realizado
+* **descricao:** TEXT - Descrição do agendamento
 
-## dboColaborador
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| id                 | INTEGER   | PRIMARY KEY, AUTOINCREMENT, NOT NULL      |
-| nome               | TEXT      | NOT NULL                                   |
+### dboServico
+* **id:** INTEGER (PRIMARY KEY, AUTOINCREMENT) - Identificador único do serviço
+* **nome:** TEXT - Nome do serviço
+* **descricao:** TEXT - Descrição detalhada do serviço
+* **favorito:** NUMERIC (0 ou 1) - Indica se o serviço é favorito
 
-## dboColaboradorServico
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| codColaborador     | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboColaborador ON DELETE SET DEFAULT |
-| codServico         | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboServico ON DELETE SET DEFAULT     |
-| favorito           | NUMERIC   |                                            |
-| **PRIMARY KEY**    |           | (codColaborador, codServico)               |
+### dboColaborador
+* **id:** INTEGER (PRIMARY KEY, AUTOINCREMENT) - Identificador único do colaborador
+* **nome:** TEXT - Nome completo do colaborador
 
-## dboAgendamentoServico
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| codAgendamento     | INTEGER   | NOT NULL, FOREIGN KEY REFERENCES dboAgendamento |
-| codServico         | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboServico ON DELETE SET DEFAULT     |
-| **PRIMARY KEY**    |           | (codAgendamento, codServico)               |
+### dboColaboradorServico
+* **codColaborador:** INTEGER - Identificador do colaborador (FOREIGN KEY para dboColaborador.id)
+* **codServico:** INTEGER - Identificador do serviço (FOREIGN KEY para dboServico.id)
+* **favorito:** NUMERIC (0 ou 1) - Indica se o serviço é favorito para o colaborador
+* **Chave Primária Composta:** (codColaborador, codServico)
 
-## dboAgendamentoColaborador
-| Coluna            | Tipo      | Restrições                                 |
-|--------------------|-----------|--------------------------------------------|
-| codAgendamento     | INTEGER   | NOT NULL, FOREIGN KEY REFERENCES dboAgendamento |
-| codColaborador     | INTEGER   | NOT NULL, DEFAULT 1, FOREIGN KEY REFERENCES dboColaborador ON DELETE SET DEFAULT   |
-| **PRIMARY KEY**    |           | (codAgendamento, codColaborador)           |
+### dboAgendamentoServico
+* **codAgendamento:** INTEGER - Identificador do agendamento (FOREIGN KEY para dboAgendamento.id)
+* **codServico:** INTEGER - Identificador do serviço (FOREIGN KEY para dboServico.id)
+* **Chave Primária Composta:** (codAgendamento, codServico)
 
+### dboAgendamentoColaborador
+* **codAgendamento:** INTEGER - Identificador do agendamento (FOREIGN KEY para dboAgendamento.id)
+* **codColaborador:** INTEGER - Identificador do colaborador (FOREIGN KEY para dboColaborador.id)
+* **Chave Primária Composta:** (codAgendamento, codColaborador)
+
+## Relacionamentos
+* **dboAgendamentoServico:** Relaciona agendamentos com os serviços prestados.
+* **dboAgendamentoColaborador:** Relaciona agendamentos com os colaboradores responsáveis.
+* **dboColaboradorServico:** Relaciona colaboradores com os serviços que podem
 
 # Diagrama de relacionamentos
 ```mermaid
 erDiagram
-    dboAgendamentos {
+    dboAgendamento {
         INTEGER id PK
         TEXT nomeCliente
         TEXT telCliente
         TEXT dataAgendamento
         TEXT horaAgendamento
-        INTEGER tipoAgendamento FK
+        NUMERIC atendimento
         TEXT descricao
     }
-
-    dboTipoAgendamento {
+    
+    dboServico {
         INTEGER id PK
-        TEXT nomeTipo
+        TEXT nome
         TEXT descricao
+        NUMERIC favorito
     }
 
-    dboAgendamentos ||--o{ dboTipoAgendamento : "tipoAgendamento"
+    dboColaborador {
+        INTEGER id PK
+        TEXT nome
+    }
+
+    dboColaboradorServico {
+        INTEGER codColaborador FK 
+        INTEGER codServico FK
+        NUMERIC favorito
+    }
+
+    dboAgendamentoServico {
+        INTEGER codAgendamento FK
+        INTEGER codServico FK
+    }
+
+    dboAgendamentoColaborador {
+        INTEGER codAgendamento FK
+        INTEGER codColaborador FK
+    }
+
+    dboAgendamento ||--o{ dboAgendamentoServico : ""
+    dboAgendamento ||--o{ dboAgendamentoColaborador : ""
+    dboColaborador ||--o{ dboColaboradorServico : ""
+    dboServico ||--o{ dboColaboradorServico : ""
+    dboServico ||--o{ dboAgendamentoServico : ""
 
 ```
-## Relacionamentos
-- A tabela `dboAgendamentos` possui um relacionamento com a tabela `dboTipoAgendamento` através da coluna `tipoAgendamento`, que é uma chave estrangeira referenciando o `id` na tabela `dboTipoAgendamento`.
-
 >Kéven Chales Pereira

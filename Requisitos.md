@@ -34,6 +34,10 @@
 ### Efeitos colaterais:
 - A capacidade de armazenamento do banco de dados pode ser consumida com a inserção de novos registros.
 
+# Diagrama de Sequência:
+![image](https://github.com/user-attachments/assets/c550dca3-b11b-46a9-8738-8c1f1f5bc2f3)
+
+
 ---
 
 ## RF02 - Exibir Agendamento no Painel
@@ -44,6 +48,10 @@ Ao iniciar o aplicativo, o usuário é recebido pela tela inicial, com uma visã
 
 ### Descrição:
 - O painel de controle é uma interface centralizada que oferece ao administrador uma visão geral das operações e permite a gestão de diversos aspectos do sistema de agendamento.
+
+# Diagrama de sequência:
+![image](https://github.com/user-attachments/assets/c12c2d42-5530-480b-a3b9-737b1396dca4)
+
 
 ---
 

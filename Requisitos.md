@@ -35,8 +35,26 @@
 - A capacidade de armazenamento do banco de dados pode ser consumida com a inserção de novos registros.
 
 # Diagrama de Sequência:
-![image](https://github.com/user-attachments/assets/c550dca3-b11b-46a9-8738-8c1f1f5bc2f3)
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant Banco de Dados
 
+    Usuário ->> Sistema: Clicar em "+" para Novo Agendamento
+    Sistema -->> Usuário: Exibir Tela de Agendamento
+    Usuário ->> Sistema: Inserir Cliente, Serviço, Profissional, Data, Hora e Observações
+    Sistema ->> Sistema: Validar Dados
+    alt Dados Válidos
+        Sistema ->> Banco de Dados: Criar Novo Registro de Agendamento
+        Banco de Dados -->> Sistema: Confirmação de Armazenamento
+        Sistema -->> Usuário: Exibir Confirmação de Agendamento
+        Sistema ->> Banco de Dados: Atualizar Agenda de Profissional e Cliente
+    else Dados Inválidos
+        Sistema -->> Usuário: Exibir Erro (ex.: Horário Indisponível)
+    end
+
+```
 ---
 
 ## RF02 - Exibir Agendamento no Painel
@@ -49,7 +67,17 @@ Ao iniciar o aplicativo, o usuário é recebido pela tela inicial, com uma visã
 - O painel de controle é uma interface centralizada que oferece ao administrador uma visão geral das operações e permite a gestão de diversos aspectos do sistema de agendamento.
 
 # Diagrama de sequência:
-![image](https://github.com/user-attachments/assets/c12c2d42-5530-480b-a3b9-737b1396dca4)
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant Banco de Dados
+
+    Usuário ->> Sistema: Iniciar Aplicativo
+    Sistema ->> Banco de Dados: Solicitar Agendamentos do Dia
+    Banco de Dados -->> Sistema: Retornar Lista de Agendamentos
+    Sistema -->> Usuário: Exibir Tela Inicial com Agendamentos do Dia
+```
 
 ## RF03 - Manutenção de Serviços
 - Permitir ao usuário realizar a manutenção dos serviços que o estabelecimento oferece.

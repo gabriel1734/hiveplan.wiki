@@ -1,4 +1,6 @@
-## Diagrama de Sequência - RF01
+
+RF01 - Novo Agendamento: O usuário inicia um novo agendamento, preenchendo dados como cliente, serviço e horário. O sistema valida esses dados e, se forem válidos, armazena o agendamento no banco de dados e atualiza as agendas dos envolvidos. Caso contrário, exibe uma mensagem de erro.
+
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -23,7 +25,7 @@ sequenceDiagram
 ---
 ---
 
-## Diagrama de sequência - RF02
+RF02 - Exibir Agendamentos do Dia: Ao iniciar o aplicativo, o sistema solicita os agendamentos do dia ao banco de dados e os exibe na tela inicial para o usuário.
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -38,7 +40,7 @@ sequenceDiagram
 
 ---
 ---
-## Diagrama de sequência - RF03
+RF03 - Adicionar Serviço: O usuário insere informações de um novo serviço. O sistema valida e armazena esses dados no banco de dados, confirmando a criação ao usuário e atualizando a lista de serviços.
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -56,7 +58,7 @@ sequenceDiagram
 ---
 ---
 
-## Diagrama de Sequência - RF04
+RF04 - Editar Serviço (Colaboradores): O usuário acessa a edição de serviço para selecionar colaboradores com afinidade para o serviço em questão. O sistema valida, vincula os colaboradores ao serviço no banco de dados e exibe uma confirmação ao usuário.
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -73,7 +75,7 @@ sequenceDiagram
 ```
 ---
 ---
-## Diagrama de Sequência - RF05
+RF05 - Atualizar Atendimento: O usuário seleciona um agendamento para editar ou adicionar serviços e colaboradores. O sistema valida as alterações, armazena as atualizações no banco de dados e exibe uma confirmação.
 
 ```mermaid
 sequenceDiagram
@@ -92,7 +94,7 @@ sequenceDiagram
 ---
 ---
 
-## Diagrama de Sequência - RF06
+RF06 - Primeira Inicialização: Na primeira execução, o sistema exibe uma mensagem de boas-vindas, permitindo ao usuário inserir dados iniciais, que são então armazenados no banco de dados. Caso não seja a primeira inicialização, o sistema carrega diretamente a tela principal.
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -112,7 +114,7 @@ sequenceDiagram
 ```
 ---
 ---
-## Diagrama de Sequência - RF07
+RF07 - Configurações: O usuário acessa as configurações e altera informações do sistema. As mudanças são armazenadas no banco de dados e uma mensagem de sucesso é exibida.
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -130,7 +132,7 @@ sequenceDiagram
 ---
 ---
 
-## Diagrama de Sequência - RF08
+RF08 - Seleção de Ramo de Atividade: O usuário seleciona um ramo de atividade para carregar serviços comuns. Ele pode importar serviços adicionais de outros ramos, que são carregados e exibidos no sistema.
 ```mermaid
 sequenceDiagram
     participant Usuário

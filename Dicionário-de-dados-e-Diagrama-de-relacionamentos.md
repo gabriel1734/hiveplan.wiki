@@ -145,3 +145,4 @@ erDiagram
     dboServico ||--o{ dboColaboradorServico : ""
     dboServico ||--o{ dboAgendamentoServico : ""
 ```
+>Kéven Chales Pereira

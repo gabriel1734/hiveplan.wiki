@@ -197,4 +197,101 @@ Aqui está o texto em formato Markdown, com todos os trechos `mermaid` removidos
 - O armazenamento de dados iniciais pode impactar a capacidade de dados do banco de dados.
 
 ---
+Aqui está o restante do texto em formato Markdown para os requisitos funcionais. 
 
+---
+
+# RF07 - Controle de Caixa
+- O aplicativo deve permitir que o usuário realize o controle do fluxo de caixa, incluindo o registro de entradas e saídas de dinheiro, com base nos atendimentos realizados e outras movimentações financeiras.
+
+### Função
+- O sistema deve possibilitar que o usuário registre transações de entrada e saída, calculando o saldo atual de forma automática.
+
+### Descrição
+- Na tela de controle de caixa, o usuário pode registrar cada entrada (como pagamentos de atendimentos) e saída (como despesas) associada a uma categoria. O sistema calcula o saldo em tempo real e permite visualizar o histórico de transações.
+
+### Entradas
+- **Valor**: Montante da transação (entrada ou saída).
+- **Categoria**: Categoria associada à transação (ex.: pagamento, despesas operacionais).
+- **Descrição**: Informação detalhada sobre a transação (opcional).
+- **Data**: Data e hora do registro da transação.
+
+### Origem
+- **Usuário**: Administrador ou responsável financeiro do sistema que gerencia o caixa.
+
+### Saída
+- **Confirmação de Registro**: Mensagem confirmando que a transação foi registrada com sucesso.
+- **Saldo Atualizado**: O saldo do caixa atualizado com o valor da transação.
+
+### Destino
+- Banco de dados do sistema, onde as informações de transações financeiras são armazenadas para consulta futura e geração de relatórios.
+
+### Pós-condição
+- A transação financeira é registrada no banco de dados, permitindo controle e consulta posterior.
+
+### Efeitos Colaterais
+- A capacidade de armazenamento do banco de dados pode ser impactada pelo registro de múltiplas transações.
+
+---
+
+## RF08 - Gerenciamento de Clientes
+- O aplicativo deve permitir que o usuário gerencie informações dos clientes, incluindo cadastro, edição, exclusão e visualização de dados como nome, contato e histórico de agendamentos.
+
+### Função
+- O sistema deve possibilitar que o usuário adicione novos clientes, edite informações e visualize o histórico de agendamentos de cada cliente.
+
+### Descrição
+- O usuário pode acessar uma tela de gerenciamento de clientes para adicionar ou editar informações como nome e telefone. O sistema também permite a visualização do histórico de agendamentos.
+
+### Entradas
+- **Nome do Cliente**: Nome do cliente.
+- **Telefone**: Número de contato do cliente.
+- **Endereço**: Endereço do cliente (opcional).
+
+### Origem
+- **Usuário**: Administrador ou gestor que gerencia os dados dos clientes.
+
+### Saída
+- **Confirmação de Cadastro/Atualização**: Mensagem confirmando a operação realizada.
+
+### Destino
+- Banco de dados, onde as informações dos clientes são armazenadas para futuras referências e atendimentos.
+
+### Pós-condição
+- Cliente cadastrado ou atualizado no banco de dados, permitindo uso em agendamentos e histórico.
+
+### Efeitos Colaterais
+- A capacidade de armazenamento do banco de dados pode ser impactada pela adição de novos clientes.
+
+---
+
+## RF09 - Notificações de Lembrete de Agendamento
+- O aplicativo deve enviar notificações de lembrete de agendamentos futuros para os clientes e colaboradores.
+
+### Função
+- O sistema deve possibilitar a configuração de notificações automáticas para lembrar os clientes e colaboradores sobre os compromissos.
+
+### Descrição
+- O usuário pode configurar o sistema para enviar notificações aos clientes e colaboradores alguns minutos ou horas antes do agendamento.
+
+### Entradas
+- **Horário de Notificação**: Tempo de antecedência para o envio do lembrete.
+
+### Origem
+- **Usuário**: Administrador ou responsável pelas configurações do sistema.
+
+### Saída
+- **Notificação de Lembrete**: Mensagem enviada ao cliente e colaborador no horário configurado.
+
+### Destino
+- Sistema de notificação do dispositivo do cliente e colaborador.
+
+### Pós-condição
+- Cliente e colaborador recebem lembrete do compromisso.
+
+### Efeitos Colaterais
+- A funcionalidade pode aumentar o uso de recursos do dispositivo.
+
+--- 
+
+Esses requisitos descrevem de maneira completa as funcionalidades principais do sistema, assim como suas entradas, saídas, pós-condições e potenciais efeitos colaterais.

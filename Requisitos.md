@@ -1,6 +1,4 @@
-Aqui está o texto em formato Markdown, com todos os trechos `mermaid` removidos conforme solicitado:
 
----
 
 # Requisitos Funcionais:
 
@@ -197,101 +195,99 @@ Aqui está o texto em formato Markdown, com todos os trechos `mermaid` removidos
 - O armazenamento de dados iniciais pode impactar a capacidade de dados do banco de dados.
 
 ---
-Aqui está o restante do texto em formato Markdown para os requisitos funcionais. 
+
+## RF07 - Configurações do Aplicativo
+- O aplicativo deve permitir ao usuário acessar e atualizar as informações iniciais configuradas na primeira utilização.
+
+### Função
+- O sistema deve possibilitar a edição das informações básicas cadastradas, como Nome, Telefone, Endereço, Logotipo e Ramo de atividade.
+
+### Descrição
+- O usuário pode acessar a seção de configurações do aplicativo para atualizar os dados iniciais, incluindo o nome do estabelecimento, telefone de contato, endereço, logotipo e ramo de atividade. Após as alterações, o sistema salva as informações atualizadas.
+
+### Entradas
+- **Nome do Estabelecimento**: Nome do local que usará o sistema.
+- **Telefone**: Número de contato do estabelecimento.
+- **Endereço**: Localização do estabelecimento (opcional).
+- **Logotipo**: Imagem representativa do estabelecimento (opcional).
+- **Ramo de Atividade**: Tipo de atividade ou setor do estabelecimento (ex.: geral, salão de beleza, oficina mecânica) - opcional.
+
+### Origem
+- **Usuário**: A pessoa que está utilizando o sistema e deseja modificar as configurações.
+
+### Saída
+- **Confirmação de Atualização**: Mensagem indicando que as configurações foram atualizadas com sucesso.
+
+### Destino
+- As informações modificadas são armazenadas no banco de dados para serem refletidas na interface do aplicativo e acessadas posteriormente.
+
+### Pós-condição
+- As configurações do aplicativo são atualizadas e armazenadas no banco de dados.
+
+### Efeitos Colaterais
+- A capacidade de armazenamento do banco de dados pode ser impactada com as novas atualizações, especialmente se houver alterações frequentes ou logotipos de alta resolução.
+
+---
+Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** atualizado no mesmo padrão dos requisitos anteriores:
 
 ---
 
-# RF07 - Controle de Caixa
-- O aplicativo deve permitir que o usuário realize o controle do fluxo de caixa, incluindo o registro de entradas e saídas de dinheiro, com base nos atendimentos realizados e outras movimentações financeiras.
+## RF08 - Importação de Serviços Comuns ao Ramo de Atividade
+- O aplicativo deve permitir que o usuário importe serviços comuns associados ao ramo de atividade do estabelecimento, com a possibilidade de adicionar serviços de outros ramos.
 
 ### Função
-- O sistema deve possibilitar que o usuário registre transações de entrada e saída, calculando o saldo atual de forma automática.
+- O sistema deve disponibilizar uma lista de serviços comuns ao ramo de atividade selecionado, permitindo a adição de serviços de outros ramos a qualquer momento.
 
 ### Descrição
-- Na tela de controle de caixa, o usuário pode registrar cada entrada (como pagamentos de atendimentos) e saída (como despesas) associada a uma categoria. O sistema calcula o saldo em tempo real e permite visualizar o histórico de transações.
+- Ao definir o ramo de atividade do estabelecimento, o sistema exibe uma lista de serviços típicos associados a esse ramo. O usuário pode optar por importar esses serviços para o estabelecimento. Posteriormente, o usuário pode importar serviços de outros ramos, que serão adicionados à lista de serviços disponíveis.
 
 ### Entradas
-- **Valor**: Montante da transação (entrada ou saída).
-- **Categoria**: Categoria associada à transação (ex.: pagamento, despesas operacionais).
-- **Descrição**: Informação detalhada sobre a transação (opcional).
-- **Data**: Data e hora do registro da transação.
+- **Ramo de Atividade**: Seleção do ramo de atividade do estabelecimento.
+- **Serviços Comuns**: Lista de serviços pré-definidos com base no ramo escolhido.
 
 ### Origem
-- **Usuário**: Administrador ou responsável financeiro do sistema que gerencia o caixa.
+- **Usuário**: Administrador ou gestor do sistema que está configurando ou atualizando a lista de serviços.
 
 ### Saída
-- **Confirmação de Registro**: Mensagem confirmando que a transação foi registrada com sucesso.
-- **Saldo Atualizado**: O saldo do caixa atualizado com o valor da transação.
+- **Confirmação de Importação**: Mensagem confirmando que os serviços foram importados com sucesso e adicionados à lista de serviços do estabelecimento.
 
 ### Destino
-- Banco de dados do sistema, onde as informações de transações financeiras são armazenadas para consulta futura e geração de relatórios.
+- As informações dos serviços importados são armazenadas no banco de dados para serem utilizadas na criação de agendamentos e atendimentos.
 
 ### Pós-condição
-- A transação financeira é registrada no banco de dados, permitindo controle e consulta posterior.
+- A lista de serviços do estabelecimento é atualizada com os novos serviços importados.
 
 ### Efeitos Colaterais
-- A capacidade de armazenamento do banco de dados pode ser impactada pelo registro de múltiplas transações.
+- A capacidade de armazenamento do banco de dados pode ser impactada com a adição de novos serviços.
 
 ---
 
-## RF08 - Gerenciamento de Clientes
-- O aplicativo deve permitir que o usuário gerencie informações dos clientes, incluindo cadastro, edição, exclusão e visualização de dados como nome, contato e histórico de agendamentos.
+## RF09 - Configuração de Tema do Aplicativo
+- O aplicativo deve permitir que o usuário selecione o tema de exibição, podendo optar por um tema claro, escuro ou baseado no sistema operacional do dispositivo.
 
 ### Função
-- O sistema deve possibilitar que o usuário adicione novos clientes, edite informações e visualize o histórico de agendamentos de cada cliente.
+- O sistema deve permitir a escolha e a configuração do tema do aplicativo, com a possibilidade de alteração a qualquer momento nas configurações.
 
 ### Descrição
-- O usuário pode acessar uma tela de gerenciamento de clientes para adicionar ou editar informações como nome e telefone. O sistema também permite a visualização do histórico de agendamentos.
+- Na primeira inicialização, o aplicativo define o tema padrão de acordo com o sistema operacional do dispositivo. Posteriormente, o usuário pode acessar as configurações para modificar o tema para claro, escuro ou automático (baseado no sistema). A alteração do tema é aplicada imediatamente e se mantém até que o usuário decida alterá-lo novamente.
 
 ### Entradas
-- **Nome do Cliente**: Nome do cliente.
-- **Telefone**: Número de contato do cliente.
-- **Endereço**: Endereço do cliente (opcional).
+- **Escolha de Tema**: Opção selecionada pelo usuário (Claro, Escuro ou Automático).
 
 ### Origem
-- **Usuário**: Administrador ou gestor que gerencia os dados dos clientes.
+- **Usuário**: A pessoa utilizando o aplicativo que deseja alterar o tema visual.
 
 ### Saída
-- **Confirmação de Cadastro/Atualização**: Mensagem confirmando a operação realizada.
+- **Confirmação de Aplicação de Tema**: Mensagem confirmando que o tema foi aplicado com sucesso.
+- **Interface Atualizada**: O aplicativo exibe o tema selecionado em todas as telas.
 
 ### Destino
-- Banco de dados, onde as informações dos clientes são armazenadas para futuras referências e atendimentos.
+- A configuração de tema é armazenada localmente no dispositivo e aplicada à interface do aplicativo.
 
 ### Pós-condição
-- Cliente cadastrado ou atualizado no banco de dados, permitindo uso em agendamentos e histórico.
+- O tema selecionado permanece configurado até que o usuário decida alterá-lo novamente.
 
 ### Efeitos Colaterais
-- A capacidade de armazenamento do banco de dados pode ser impactada pela adição de novos clientes.
+- Nenhum efeito colateral significativo no banco de dados, pois a configuração do tema é armazenada localmente.
 
 ---
-
-## RF09 - Notificações de Lembrete de Agendamento
-- O aplicativo deve enviar notificações de lembrete de agendamentos futuros para os clientes e colaboradores.
-
-### Função
-- O sistema deve possibilitar a configuração de notificações automáticas para lembrar os clientes e colaboradores sobre os compromissos.
-
-### Descrição
-- O usuário pode configurar o sistema para enviar notificações aos clientes e colaboradores alguns minutos ou horas antes do agendamento.
-
-### Entradas
-- **Horário de Notificação**: Tempo de antecedência para o envio do lembrete.
-
-### Origem
-- **Usuário**: Administrador ou responsável pelas configurações do sistema.
-
-### Saída
-- **Notificação de Lembrete**: Mensagem enviada ao cliente e colaborador no horário configurado.
-
-### Destino
-- Sistema de notificação do dispositivo do cliente e colaborador.
-
-### Pós-condição
-- Cliente e colaborador recebem lembrete do compromisso.
-
-### Efeitos Colaterais
-- A funcionalidade pode aumentar o uso de recursos do dispositivo.
-
---- 
-
-Esses requisitos descrevem de maneira completa as funcionalidades principais do sistema, assim como suas entradas, saídas, pós-condições e potenciais efeitos colaterais.

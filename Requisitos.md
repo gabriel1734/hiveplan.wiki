@@ -291,3 +291,121 @@ Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** at
 - Nenhum efeito colateral significativo no banco de dados, pois a configuração do tema é armazenada localmente.
 
 ---
+
+
+## RF10 - Compartilhamento de Informações de Atendimento
+- O aplicativo deve permitir que o usuário copie ou compartilhe informações de atendimento por meio de um texto gerado automaticamente.
+
+### Função
+- O sistema deve gerar um texto padrão com as informações do atendimento e permitir que o usuário copie ou compartilhe o conteúdo.
+
+### Descrição
+- Ao acessar os detalhes de um atendimento, o sistema exibe a opção para copiar ou compartilhar um texto contendo os dados principais, como nome do cliente, serviço, data, hora e local. O texto pode ser configurado pelo cliente para personalização sem alteração no código-fonte.
+
+### Entradas
+- **Informações do Atendimento**: Nome do cliente, serviço, data, hora e local.
+
+### Origem
+- **Usuário**: A pessoa acessando o atendimento no aplicativo.
+
+### Saída
+- **Texto Compartilhável**: Texto gerado contendo os dados do atendimento.
+
+### Destino
+- Compartilhamento por aplicativos de mensagens, e-mail ou armazenamento local.
+
+### Pós-condição
+- O texto é copiado ou compartilhado com sucesso.
+
+### Efeitos Colaterais
+- Nenhum efeito colateral significativo.
+
+---
+
+## RF11 - Listagem e Filtragem de Clientes Atendidos
+- O aplicativo deve exibir uma lista de clientes atendidos, permitindo ordenação alfabética e filtragem por critérios.
+
+### Função
+- O sistema deve permitir que o usuário visualize e filtre a lista de clientes atendidos por nome, período ou intervalo de tempo.
+
+### Descrição
+- Uma tela listará os clientes atendidos, permitindo filtragem por data específica (ex.: mês, ano ou intervalo), ou por nome.
+
+### Entradas
+- **Critérios de Filtragem**: Nome, período (ex.: último mês) ou intervalo de datas.
+
+### Origem
+- **Usuário**: A pessoa consultando os clientes no sistema.
+
+### Saída
+- **Lista Filtrada**: Relação de clientes atendidos conforme o critério selecionado.
+
+### Destino
+- Tela de visualização da lista de clientes.
+
+### Pós-condição
+- Lista exibida corretamente com os dados filtrados.
+
+### Efeitos Colaterais
+- Nenhum efeito colateral significativo.
+
+---
+
+## RF12 - Backup e Restauração
+- O aplicativo deve permitir a realização de backup e restauração dos dados.
+
+### Função
+- O sistema deve gerar um arquivo de backup com todos os dados e restaurá-lo quando solicitado, após confirmação do usuário.
+
+### Descrição
+- O usuário pode criar um backup que inclua todos os dados, como configurações, atendimentos e logotipo. Para restaurar, o usuário escolhe o arquivo desejado, e o sistema retorna ao estado do backup, descartando os dados atuais.
+
+### Entradas
+- **Backup**: Solicitação para salvar os dados atuais em um arquivo.
+- **Restauração**: Seleção de um arquivo de backup existente.
+
+### Origem
+- **Usuário**: Administrador do sistema.
+
+### Saída
+- **Confirmação**: Mensagem de sucesso ou erro ao salvar/restaurar os dados.
+
+### Destino
+- Dispositivo ou armazenamento em nuvem.
+
+### Pós-condição
+- Dados restaurados para o estado do backup.
+
+### Efeitos Colaterais
+- Todos os dados atuais são descartados.
+
+---
+
+## RF13 - Reinicialização do Aplicativo
+- O aplicativo deve oferecer a opção de reinicialização para retornar às configurações iniciais.
+
+### Função
+- O sistema deve permitir a exclusão de todos os dados, retornando ao estado inicial.
+
+### Descrição
+- Ao reinicializar, o sistema descarta todos os dados de configurações, atendimentos e agendamentos. É solicitada a autenticação do usuário antes de prosseguir.
+
+### Entradas
+- **Confirmação de Reinicialização**: Reconhecimento facial, impressão digital ou PIN/senha.
+
+### Origem
+- **Usuário**: Administrador ou responsável pelo sistema.
+
+### Saída
+- **Mensagem de Confirmação**: Indicação de que a reinicialização foi concluída.
+
+### Destino
+- Dados são excluídos do banco de dados.
+
+### Pós-condição
+- Sistema reiniciado para o estado inicial.
+
+### Efeitos Colaterais
+- Todos os dados são permanentemente removidos.
+
+---

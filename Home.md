@@ -16,9 +16,9 @@
 ***
 
 ### Tecnologias Utilizadas:
-* **Front-end:** 
-* **Back-end:** 
-* **Banco de dados:** 
+* **Front-end:React Native** 
+* **Back-end:React Native** 
+* **Banco de dados:SQLite** 
 
 ***
 

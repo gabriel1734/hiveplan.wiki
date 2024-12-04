@@ -150,4 +150,95 @@ sequenceDiagram
         Sistema -->> Usuário: Atualizar Lista de Serviços
     end
 ```
+RF09 - Alterar Tema do Aplicativo
+@startuml
+actor Usuario
+participant Sistema
+participant BancoDeDados as BD
+
+Usuario -> Sistema: Acessar Configurações
+Sistema -> Usuario: Exibir Opções de Configuração
+Usuario -> Sistema: Selecionar Tema (Claro, Escuro ou Automático)
+Sistema -> BD: Atualizar Configuração de Tema
+BD -> Sistema: Confirmar Atualização
+Sistema -> Usuario: Aplicar Tema e Confirmar Sucesso
+@enduml
+
+RF10 - Compartilhar Informações de Atendimento
+@startuml
+actor Usuario
+participant Sistema
+
+Usuario -> Sistema: Acessar Detalhes do Atendimento
+Sistema -> Usuario: Exibir Detalhes do Atendimento
+Usuario -> Sistema: Selecionar "Compartilhar"
+Sistema -> Sistema: Gerar Texto com Detalhes do Atendimento
+Sistema -> Usuario: Exibir Opções de Compartilhamento
+@enduml
+
+RF11 - Listar e Filtrar Clientes
+@startuml
+actor Usuario
+participant Sistema
+participant BancoDeDados as BD
+
+Usuario -> Sistema: Acessar Lista de Clientes
+Sistema -> Usuario: Exibir Tela de Listagem de Clientes
+Usuario -> Sistema: Aplicar Filtros (Nome ou Período)
+Sistema -> BD: Consultar Clientes com Base nos Filtros
+BD -> Sistema: Retornar Lista Filtrada
+Sistema -> Usuario: Exibir Clientes Filtrados
+@enduml
+
+RF12 - Realizar Backup
+@startuml
+actor Usuario
+participant Sistema
+participant BancoDeDados as BD
+
+Usuario -> Sistema: Solicitar Backup
+Sistema -> BD: Obter Todos os Dados do Sistema
+BD -> Sistema: Dados Recuperados
+Sistema -> Sistema: Criar Arquivo de Backup
+Sistema -> Usuario: Confirmar Sucesso e Permitir Download/Compartilhamento
+@enduml
+
+RF13 - Restaurar Backup
+@startuml
+actor Usuario
+participant Sistema
+participant BancoDeDados as BD
+
+Usuario -> Sistema: Selecionar Arquivo de Backup
+Sistema -> Sistema: Validar Arquivo de Backup
+alt Arquivo Válido
+    Sistema -> BD: Substituir Dados Existentes
+    BD -> Sistema: Confirmar Restauração
+    Sistema -> Usuario: Exibir Mensagem de Sucesso
+else Arquivo Inválido
+    Sistema -> Usuario: Exibir Erro
+end
+@enduml
+
+RF14 - Reinicializar Aplicativo
+@startuml
+actor Usuario
+participant Sistema
+participant BancoDeDados as BD
+
+Usuario -> Sistema: Solicitar Reinicialização
+Sistema -> Usuario: Solicitar Confirmação (Senha, PIN, etc.)
+Usuario -> Sistema: Confirmar Operação
+Sistema -> BD: Excluir Todos os Dados
+BD -> Sistema: Confirmar Exclusão
+Sistema -> Sistema: Restaurar Configurações Iniciais
+Sistema -> Usuario: Exibir Tela de Boas-vindas
+@enduml
+
+
+
+
+
+
+
 

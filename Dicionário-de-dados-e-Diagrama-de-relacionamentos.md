@@ -75,6 +75,7 @@ A tabela `dboAgendamentoColaborador` relaciona os agendamentos aos colaboradores
 * **enderecoEmpresa:** TEXT, NOT NULL - Endereço físico da empresa
 * **logo:** TEXT - Caminho ou URL para o logo da empresa
 * **ramoEmpresa:** TEXT, NOT NULL - Ramo de atuação da empresa
+* **msgConfiguracao:** TEXT - Mensagem de configuração para agendamento
 
 **Descrição:**  
 A tabela `dboEmpresa` guarda as informações básicas sobre a empresa, como nome, telefone, endereço, ramo de atuação e logo. Esta tabela centraliza as informações sobre a própria empresa, fornecendo detalhes importantes que podem ser usados em configurações e identificação da empresa no sistema.
@@ -121,6 +122,7 @@ erDiagram
         TEXT enderecoEmpresa
         TEXT logo
         TEXT ramoEmpresa
+        TEXT msgConfiguracao
     }
 
     dboColaboradorServico {

@@ -151,89 +151,114 @@ sequenceDiagram
     end
 ```
 RF09 - Alterar Tema do Aplicativo
-@startuml
-actor Usuario
-participant Sistema
-participant BancoDeDados as BD
 
-Usuario -> Sistema: Acessar Configurações
-Sistema -> Usuario: Exibir Opções de Configuração
-Usuario -> Sistema: Selecionar Tema (Claro, Escuro ou Automático)
-Sistema -> BD: Atualizar Configuração de Tema
-BD -> Sistema: Confirmar Atualização
-Sistema -> Usuario: Aplicar Tema e Confirmar Sucesso
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant BancoDeDados as "Banco de Dados"
+
+    Usuário ->> Sistema: Acessar Configurações
+    Sistema -->> Usuário: Exibir Opções de Configuração
+    Usuário ->> Sistema: Selecionar Tema (Claro, Escuro ou Automático)
+    Sistema ->> BancoDeDados: Atualizar Configuração de Tema
+    BancoDeDados -->> Sistema: Confirmar Atualização
+    Sistema -->> Usuário: Aplicar Tema e Exibir Mensagem de Sucesso
+```
+---
+---
 
 RF10 - Compartilhar Informações de Atendimento
-@startuml
-actor Usuario
-participant Sistema
 
-Usuario -> Sistema: Acessar Detalhes do Atendimento
-Sistema -> Usuario: Exibir Detalhes do Atendimento
-Usuario -> Sistema: Selecionar "Compartilhar"
-Sistema -> Sistema: Gerar Texto com Detalhes do Atendimento
-Sistema -> Usuario: Exibir Opções de Compartilhamento
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+
+    Usuário ->> Sistema: Acessar Detalhes do Atendimento
+    Sistema -->> Usuário: Exibir Detalhes do Atendimento
+    Usuário ->> Sistema: Selecionar "Compartilhar"
+    Sistema ->> Sistema: Gerar Texto com Detalhes do Atendimento
+    Sistema -->> Usuário: Exibir Opções de Compartilhamento
+```
+---
+---
 
 RF11 - Listar e Filtrar Clientes
-@startuml
-actor Usuario
-participant Sistema
-participant BancoDeDados as BD
 
-Usuario -> Sistema: Acessar Lista de Clientes
-Sistema -> Usuario: Exibir Tela de Listagem de Clientes
-Usuario -> Sistema: Aplicar Filtros (Nome ou Período)
-Sistema -> BD: Consultar Clientes com Base nos Filtros
-BD -> Sistema: Retornar Lista Filtrada
-Sistema -> Usuario: Exibir Clientes Filtrados
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant BancoDeDados as "Banco de Dados"
+
+    Usuário ->> Sistema: Acessar Lista de Clientes
+    Sistema -->> Usuário: Exibir Tela de Listagem de Clientes
+    Usuário ->> Sistema: Aplicar Filtros (ex.: Nome ou Período)
+    Sistema ->> BancoDeDados: Consultar Clientes com Base nos Filtros
+    BancoDeDados -->> Sistema: Retornar Lista Filtrada
+    Sistema -->> Usuário: Exibir Clientes Filtrados
+```
+---
+---
 
 RF12 - Realizar Backup
-@startuml
-actor Usuario
-participant Sistema
-participant BancoDeDados as BD
 
-Usuario -> Sistema: Solicitar Backup
-Sistema -> BD: Obter Todos os Dados do Sistema
-BD -> Sistema: Dados Recuperados
-Sistema -> Sistema: Criar Arquivo de Backup
-Sistema -> Usuario: Confirmar Sucesso e Permitir Download/Compartilhamento
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant BancoDeDados as "Banco de Dados"
+
+    Usuário ->> Sistema: Solicitar Backup
+    Sistema ->> BancoDeDados: Obter Todos os Dados do Sistema
+    BancoDeDados -->> Sistema: Dados Recuperados
+    Sistema ->> Sistema: Criar Arquivo de Backup
+    Sistema -->> Usuário: Confirmar Sucesso e Permitir Download/Compartilhamento
+```
+---
+---
 
 RF13 - Restaurar Backup
-@startuml
-actor Usuario
-participant Sistema
-participant BancoDeDados as BD
 
-Usuario -> Sistema: Selecionar Arquivo de Backup
-Sistema -> Sistema: Validar Arquivo de Backup
-alt Arquivo Válido
-    Sistema -> BD: Substituir Dados Existentes
-    BD -> Sistema: Confirmar Restauração
-    Sistema -> Usuario: Exibir Mensagem de Sucesso
-else Arquivo Inválido
-    Sistema -> Usuario: Exibir Erro
-end
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant BancoDeDados as "Banco de Dados"
+
+    Usuário ->> Sistema: Selecionar Arquivo de Backup
+    Sistema ->> Sistema: Validar Arquivo de Backup
+    alt Arquivo Válido
+        Sistema ->> BancoDeDados: Substituir Dados Existentes
+        BancoDeDados -->> Sistema: Confirmar Restauração
+        Sistema -->> Usuário: Exibir Mensagem de Sucesso
+    else Arquivo Inválido
+        Sistema -->> Usuário: Exibir Erro
+    end
+```
+---
+---
 
 RF14 - Reinicializar Aplicativo
-@startuml
-actor Usuario
-participant Sistema
-participant BancoDeDados as BD
 
-Usuario -> Sistema: Solicitar Reinicialização
-Sistema -> Usuario: Solicitar Confirmação (Senha, PIN, etc.)
-Usuario -> Sistema: Confirmar Operação
-Sistema -> BD: Excluir Todos os Dados
-BD -> Sistema: Confirmar Exclusão
-Sistema -> Sistema: Restaurar Configurações Iniciais
-Sistema -> Usuario: Exibir Tela de Boas-vindas
-@enduml
+```mermaid
+sequenceDiagram
+    participant Usuário
+    participant Sistema
+    participant BancoDeDados as "Banco de Dados"
+
+    Usuário ->> Sistema: Solicitar Reinicialização
+    Sistema -->> Usuário: Solicitar Confirmação (Senha, PIN, etc.)
+    Usuário ->> Sistema: Confirmar Operação
+    Sistema ->> BancoDeDados: Excluir Todos os Dados
+    BancoDeDados -->> Sistema: Confirmar Exclusão
+    Sistema ->> Sistema: Restaurar Configurações Iniciais
+    Sistema -->> Usuário: Exibir Tela de Boas-vindas
+```
+---
+---
+
 
 
 

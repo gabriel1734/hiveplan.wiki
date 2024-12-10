@@ -42,62 +42,70 @@
 - O aplicativo deve exibir uma visão geral dos agendamentos do dia na tela inicial, ao ser iniciado.
 
 ### Função
-- O sistema deve fornecer uma interface principal que exibe os agendamentos programados para o dia e oferece acesso fácil a outras funcionalidades do sistema.
+- O sistema deve fornecer uma interface principal que exibe de forma clara e organizada os agendamentos programados para o dia atual. O painel de controle deve também permitir o acesso fácil a outras funcionalidades do sistema, como a criação, edição e exclusão de agendamentos.
 
 ### Descrição
-- Ao iniciar o aplicativo, o sistema carrega e exibe os agendamentos do dia atual em uma interface centralizada. O painel de controle permite ao usuário visualizar rapidamente todos os compromissos do dia e acessar as opções de criação, edição e exclusão de agendamentos, entre outras funcionalidades de gerenciamento.
+- Ao iniciar o aplicativo, o sistema carrega automaticamente a lista de agendamentos do dia atual a partir do banco de dados. Essa lista é exibida de forma centralizada na tela inicial do aplicativo, permitindo que o usuário visualize rapidamente os compromissos do dia. A interface deve ser intuitiva e de fácil navegação, com informações claras sobre os agendamentos (ex.: cliente, serviço, hora do compromisso, etc.).
+- O painel de controle também deve disponibilizar botões ou ícones para facilitar o acesso a outras funcionalidades, como a criação de novos agendamentos, edição ou exclusão de agendamentos existentes.
 
 ### Entradas
-- **Data Atual**: Data do dia para filtrar e exibir os agendamentos programados.
+- **Data Atual**: O sistema deve utilizar a data atual do sistema (ou uma data informada pelo usuário) para filtrar e exibir os agendamentos programados para o dia.  
+- **Banco de Dados**: O banco de dados armazena os agendamentos e fornece as informações necessárias para exibição no painel.
 
 ### Origem
-- **Sistema**: Carrega automaticamente a lista de agendamentos ao iniciar o aplicativo.
-- **Banco de Dados**: Fonte das informações dos agendamentos a serem exibidos.
+- **Sistema**: O sistema carrega automaticamente a lista de agendamentos ao iniciar o aplicativo, filtrando com base na data atual.
+- **Banco de Dados**: O banco de dados armazena as informações de agendamentos do dia, incluindo data, hora, cliente e profissional.
 
 ### Saída
-- **Exibição de Agendamentos do Dia**: Lista de compromissos do dia exibida ao usuário na tela inicial.
+- **Exibição de Agendamentos do Dia**: O sistema exibe a lista de compromissos agendados para o dia na tela inicial. Cada agendamento deve ser mostrado com as informações essenciais, como:
+  - Cliente
+  - Serviço
+  - Profissional
+  - Hora do agendamento
+  - Observações (se houver)
+- O usuário deve poder visualizar todos os agendamentos do dia em um formato de fácil leitura e interação.
 
 ### Destino
-- A lista de agendamentos do dia é exibida no painel de controle para facilitar o gerenciamento e a visualização.
+- A lista de agendamentos do dia é exibida no painel de controle do aplicativo, permitindo ao usuário visualizar rapidamente seus compromissos e acessar outras funcionalidades do sistema.
 
 ### Pós-condição
-- A interface inicial exibe corretamente os agendamentos do dia, permitindo que o usuário visualize e acesse cada compromisso.
+- A interface inicial do aplicativo exibe corretamente todos os agendamentos do dia. O usuário pode visualizar os compromissos e acessar opções de gerenciamento, como criação, edição e exclusão de agendamentos.
 
 ### Efeitos Colaterais
-- Nenhum efeito colateral significativo, já que o sistema apenas exibe dados recuperados do banco de dados.
-
----
+- Nenhum efeito colateral significativo, já que o sistema apenas exibe dados recuperados do banco de dados. No entanto, o desempenho do aplicativo pode ser afetado se o volume de agendamentos for muito grande, exigindo otimizações para carregamento rápido da lista.
 
 ## RF03 - Manutenção de Serviços
 - O aplicativo deve permitir que o usuário realize a manutenção dos serviços oferecidos pelo estabelecimento, com as opções de criação, edição e exclusão de serviços.
 
 ### Função
-- O sistema deve possibilitar que o usuário adicione novos serviços, edite informações existentes e exclua serviços, com verificação se o serviço já foi utilizado em um agendamento.
+- O sistema deve possibilitar que o usuário adicione novos serviços, edite informações existentes e exclua serviços. Antes de permitir a exclusão de um serviço, o sistema deve verificar se o serviço já foi utilizado em um agendamento.
 
 ### Descrição
-- Na tela de manutenção de serviços, o usuário pode adicionar novos serviços preenchendo campos como nome e descrição, e indicar favoritos. Serviços favoritos são exibidos no topo da lista. O sistema também permite a edição e exclusão de serviços, e verifica se um serviço está vinculado a um agendamento antes de permitir sua exclusão.
+- Na tela de manutenção de serviços, o usuário pode adicionar novos serviços, preenchendo campos como nome, descrição e indicando se o serviço é favorito. Os serviços favoritos são exibidos no topo da lista, facilitando o acesso a eles.
+- O sistema também permite a edição de serviços existentes, onde o usuário pode alterar o nome, a descrição ou o status de favorito.
+- Quando o usuário tenta excluir um serviço, o sistema verifica se esse serviço está vinculado a algum agendamento. Caso o serviço tenha sido utilizado, a exclusão será bloqueada e o usuário será notificado.
+- A tela de manutenção de serviços deve ser intuitiva, permitindo ao administrador ou gestor realizar as operações com facilidade.
 
 ### Entradas
-- **Nome do Serviço**: Nome identificador do serviço.
-- **Descrição do Serviço**: Descrição detalhada do serviço.
-- **Favorito**: Indicador que define se o serviço é favorito, para ordenação na lista.
+- **Nome do Serviço**: Nome identificador do serviço.  
+- **Descrição do Serviço**: Descrição detalhada do serviço.  
+- **Favorito**: Indicador que define se o serviço é favorito, para ordenação na lista.  
 
 ### Origem
-- **Usuário**: Administrador ou gestor do sistema que gerencia a lista de serviços.
+- **Usuário**: Administrador ou gestor do sistema responsável pela manutenção da lista de serviços.
 
 ### Saída
-- **Confirmação de Alteração**: Mensagem indicando que o serviço foi criado, editado ou excluído com sucesso.
+- **Confirmação de Alteração**: Mensagem indicando que o serviço foi criado, editado ou excluído com sucesso.  
+- **Bloqueio de Exclusão**: Mensagem de erro caso o serviço não possa ser excluído porque está vinculado a um agendamento.
 
 ### Destino
-- Banco de dados do sistema, onde as informações dos serviços são atualizadas e armazenadas.
+- Banco de dados do sistema, onde as informações dos serviços são atualizadas e armazenadas, incluindo nome, descrição e status de favorito.
 
 ### Pós-condição
-- A lista de serviços é atualizada para refletir a criação, edição ou exclusão realizada e está disponível para futuras operações, como agendamentos e exibições no sistema.
+- A lista de serviços é atualizada para refletir a criação, edição ou exclusão realizada. Os serviços estarão disponíveis para futuras operações, como agendamentos e exibições no sistema.
 
 ### Efeitos Colaterais
-- A capacidade de armazenamento do banco de dados pode ser impactada pela adição de novos serviços.
-
----
+- A capacidade de armazenamento do banco de dados pode ser impactada pela adição de novos serviços. Além disso, o desempenho do sistema pode ser afetado se houver um grande volume de serviços ou agendamentos a serem verificados antes da exclusão.
 
 ## RF04 - Vinculação de Colaboradores aos Serviços
 - O aplicativo deve permitir que o usuário associe colaboradores a serviços específicos, priorizando aqueles com maior afinidade para o serviço.

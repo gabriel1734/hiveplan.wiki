@@ -235,8 +235,6 @@
 ### Efeitos Colaterais
 - A capacidade de armazenamento do banco de dados pode ser impactada com as novas atualizações, especialmente se houver alterações frequentes ou logotipos de alta resolução.
 
----
-Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** atualizado no mesmo padrão dos requisitos anteriores:
 
 ---
 
@@ -314,21 +312,78 @@ Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** at
 - **Informações do Atendimento**: Nome do cliente, serviço, data, hora e local.
 
 ### Origem
-- **Usuário**: A pessoa acessando o atendimento no aplicativo.
+- **Sistema**: O sistema gera automaticamente as informações do atendimento com base nos dados armazenados no banco de dados.  
+- **Usuário**: O usuário acessa os detalhes do atendimento no aplicativo e escolhe a opção de copiar ou compartilhar.
 
 ### Saída
-- **Texto Compartilhável**: Texto gerado contendo os dados do atendimento.
+- **Texto Compartilhável**: O sistema gera e exibe um texto com os dados do atendimento, pronto para ser copiado ou compartilhado.
 
 ### Destino
-- Compartilhamento por aplicativos de mensagens, e-mail ou armazenamento local.
+- **Aplicativos de Mensagens/Compartilhamento**: O texto pode ser compartilhado via aplicativos de mensagens, e-mail ou outros canais de compartilhamento compatíveis com o dispositivo do usuário.  
+- **Armazenamento Local**: Caso o usuário escolha salvar o texto em algum local, como um arquivo ou nota.
 
 ### Pós-condição
-- O texto é copiado ou compartilhado com sucesso.
+- O texto gerado é copiado para a área de transferência ou compartilhado com sucesso através do meio selecionado pelo usuário.
 
 ### Efeitos Colaterais
-- Nenhum efeito colateral significativo.
+- Nenhum efeito colateral significativo, pois o sistema apenas gera e compartilha dados de maneira automatizada, sem alterar as informações armazenadas no banco de dados.
+## RF10 - Compartilhamento de Informações de Atendimento
+- O aplicativo deve permitir que o usuário copie ou compartilhe informações de atendimento por meio de um texto gerado automaticamente.
 
----
+### Função
+- O sistema deve gerar um texto padrão com as informações do atendimento e permitir que o usuário copie ou compartilhe o conteúdo.
+
+### Descrição
+- Ao acessar os detalhes de um atendimento, o sistema exibe a opção para copiar ou compartilhar um texto contendo os dados principais, como nome do cliente, serviço, data, hora e local. O texto pode ser configurado pelo cliente para personalização sem alteração no código-fonte.
+
+### Entradas
+- **Informações do Atendimento**: Nome do cliente, serviço, data, hora e local.
+
+### Origem
+- **Sistema**: O sistema gera automaticamente as informações do atendimento com base nos dados armazenados no banco de dados.  
+- **Usuário**: O usuário acessa os detalhes do atendimento no aplicativo.
+
+### Saída
+- **Texto Compartilhável**: O sistema gera e exibe um texto com os dados do atendimento, pronto para ser copiado ou compartilhado.
+
+### Destino
+- **Aplicativos de Mensagens/Compartilhamento**: O texto pode ser compartilhado via aplicativos de mensagens, e-mail ou outros canais de compartilhamento compatíveis com o dispositivo do usuário.  
+- **Armazenamento Local**: Caso o usuário escolha salvar o texto em algum local, como um arquivo ou nota.
+
+### Pós-condição
+- O texto gerado é copiado para a área de transferência ou compartilhado com sucesso através do meio selecionado pelo usuário.
+
+### Efeitos Colaterais
+- Nenhum efeito colateral significativo, pois o sistema apenas gera e compartilha dados de maneira automatizada, sem alterar as informações armazenadas no banco de dados.
+## RF10 - Compartilhamento de Informações de Atendimento
+- O aplicativo deve permitir que o usuário copie ou compartilhe informações de atendimento por meio de um texto gerado automaticamente.
+
+### Função
+- O sistema deve gerar um texto padrão com as informações do atendimento e permitir que o usuário copie ou compartilhe o conteúdo.
+
+### Descrição
+- Ao acessar os detalhes de um atendimento, o sistema exibe a opção para copiar ou compartilhar um texto contendo os dados principais, como nome do cliente, serviço, data, hora e local. O texto pode ser configurado pelo cliente para personalização sem alteração no código-fonte.
+
+### Entradas
+- **Informações do Atendimento**: Nome do cliente, serviço, data, hora e local.
+
+### Origem
+- **Sistema**: O sistema gera automaticamente as informações do atendimento com base nos dados armazenados no banco de dados.  
+- **Usuário**: O usuário acessa os detalhes do atendimento no aplicativo e escolhe a opção de copiar ou compartilhar.
+
+### Saída
+- **Texto Compartilhável**: O sistema gera e exibe um texto com os dados do atendimento, pronto para ser copiado ou compartilhado.
+
+### Destino
+- **Aplicativos de Mensagens/Compartilhamento**: O texto pode ser compartilhado via aplicativos de mensagens, e-mail ou outros canais de compartilhamento compatíveis com o dispositivo do usuário.  
+- **Armazenamento Local**: Caso o usuário escolha salvar o texto em algum local, como um arquivo ou nota.
+
+### Pós-condição
+- O texto gerado é copiado para a área de transferência ou compartilhado com sucesso através do meio selecionado pelo usuário.
+
+### Efeitos Colaterais
+- Nenhum efeito colateral significativo, pois o sistema apenas gera e compartilha dados de maneira automatizada, sem alterar as informações armazenadas no banco de dados.
+
 
 ## RF11 - Listagem e Filtragem de Clientes Atendidos
 - O aplicativo deve exibir uma lista de clientes atendidos, permitindo ordenação alfabética e filtragem por critérios.
@@ -343,16 +398,17 @@ Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** at
 - **Critérios de Filtragem**: Nome, período (ex.: último mês) ou intervalo de datas.
 
 ### Origem
-- **Usuário**: A pessoa consultando os clientes no sistema.
+- **Banco de Dados**: O sistema recupera a lista de clientes atendidos a partir do banco de dados, onde as informações estão armazenadas.  
+- **Usuário**: O usuário seleciona os critérios de filtragem para visualizar os clientes atendidos conforme os parâmetros escolhidos.
 
 ### Saída
 - **Lista Filtrada**: Relação de clientes atendidos conforme o critério selecionado.
 
 ### Destino
-- Tela de visualização da lista de clientes.
+- Tela de visualização da lista de clientes, onde o usuário pode ver os resultados filtrados.
 
 ### Pós-condição
-- Lista exibida corretamente com os dados filtrados.
+- A lista é exibida corretamente, refletindo os dados filtrados de acordo com os critérios informados pelo usuário.
 
 ### Efeitos Colaterais
 - Nenhum efeito colateral significativo.
@@ -366,26 +422,31 @@ Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** at
 - O sistema deve gerar um arquivo de backup com todos os dados e restaurá-lo quando solicitado, após confirmação do usuário.
 
 ### Descrição
-- O usuário pode criar um backup que inclua todos os dados, como configurações, atendimentos e logotipo. Para restaurar, o usuário escolhe o arquivo desejado, e o sistema retorna ao estado do backup, descartando os dados atuais.
+- O usuário pode criar um backup que inclua todos os dados do sistema, como configurações, atendimentos e logotipo. Para restaurar, o usuário escolhe o arquivo desejado, e o sistema retorna ao estado do backup, descartando os dados atuais.
 
 ### Entradas
-- **Backup**: Solicitação para salvar os dados atuais em um arquivo.
-- **Restauração**: Seleção de um arquivo de backup existente.
+- **Backup**: Solicitação para salvar os dados atuais em um arquivo.  
+- **Restauração**: Seleção de um arquivo de backup existente a ser restaurado.
 
 ### Origem
-- **Usuário**: Administrador do sistema.
+- **Sistema**: O sistema recupera os dados atuais (configurações, atendimentos, logotipo, etc.) para realizar o backup.  
+- **Usuário**: O usuário solicita a criação ou restauração do backup. No caso de restauração, o usuário seleciona o arquivo de backup desejado.
 
 ### Saída
-- **Confirmação**: Mensagem de sucesso ou erro ao salvar/restaurar os dados.
+- **Confirmação**: Mensagem de sucesso ou erro após a conclusão do processo de backup ou restauração. Caso o processo seja bem-sucedido, uma mensagem de sucesso é exibida. Se houver erro, uma mensagem de erro será apresentada, indicando o motivo (ex.: arquivo de backup inválido, falha de acesso ao dispositivo de armazenamento, etc.).
 
 ### Destino
-- Dispositivo ou armazenamento em nuvem.
+- **Armazenamento Local**: O backup pode ser salvo em um arquivo no dispositivo local do administrador  
+ 
+- **Restauração**: Quando a restauração for solicitada, o arquivo de backup será recuperado do armazenamento local ou em nuvem e será aplicado para restaurar o sistema.
 
 ### Pós-condição
-- Dados restaurados para o estado do backup.
+- Se o processo de backup foi realizado, os dados do sistema são salvos corretamente no arquivo de backup.  
+- Se o processo de restauração foi realizado, o sistema retorna ao estado do backup selecionado, descartando os dados atuais e restaurando os dados antigos.
 
 ### Efeitos Colaterais
-- Todos os dados atuais são descartados.
+- **Descarte de Dados Atuais**: Ao realizar a restauração, todos os dados atuais serão descartados e substituídos pelos dados do backup selecionado. Isso pode resultar na perda de informações não salvas ou alteradas desde o último backup.  
+- **Armazenamento de Backup**: O espaço de armazenamento pode ser impactado pela criação de backups frequentes, principalmente se os dados forem volumosos.
 
 ---
 
@@ -396,24 +457,25 @@ Aqui está o **RF08 - Importação de Serviços Comuns ao Ramo de Atividade** at
 - O sistema deve permitir a exclusão de todos os dados, retornando ao estado inicial.
 
 ### Descrição
-- Ao reinicializar, o sistema descarta todos os dados de configurações, atendimentos e agendamentos. É solicitada a autenticação do usuário antes de prosseguir.
+- Ao reinicializar, o sistema descarta todos os dados de configurações, atendimentos e agendamentos. Antes de prosseguir, será solicitada a autenticação do usuário (reconhecimento facial, impressão digital ou PIN/senha) para garantir a segurança da operação.
 
 ### Entradas
-- **Confirmação de Reinicialização**: Reconhecimento facial, impressão digital ou PIN/senha.
+- **Confirmação de Reinicialização**: Reconhecimento facial, impressão digital ou PIN/senha do administrador ou responsável.
 
 ### Origem
-- **Usuário**: Administrador ou responsável pelo sistema.
+- **Usuário (Administrador ou Responsável pelo Sistema)**: O usuário que realiza a solicitação de reinicialização através da interface do aplicativo. Ele é responsável por autenticar-se e confirmar a ação.
 
 ### Saída
-- **Mensagem de Confirmação**: Indicação de que a reinicialização foi concluída.
+- **Mensagem de Confirmação**: O sistema exibe uma mensagem indicando que a reinicialização foi concluída com sucesso ou se houve algum erro no processo.
 
 ### Destino
-- Dados são excluídos do banco de dados.
+- **Banco de Dados**: O sistema exclui todos os dados do banco de dados relacionados às configurações, atendimentos e agendamentos, retornando aos dados iniciais do sistema (sem registros de dados do usuário).
+- **Sistema de Configurações**: O sistema volta ao seu estado original, com as configurações padrões.
 
 ### Pós-condição
-- Sistema reiniciado para o estado inicial.
+- O sistema é reiniciado e retornou ao seu estado inicial, sem dados armazenados relacionados ao usuário ou agendamentos passados. O sistema está pronto para ser configurado novamente, com dados padrão e sem informações prévias.
 
 ### Efeitos Colaterais
-- Todos os dados são permanentemente removidos.
-
----
+- **Perda Permanente de Dados**: Todos os dados de configurações, atendimentos e agendamentos são permanentemente removidos do banco de dados e não podem ser recuperados após a reinicialização.
+- **Desconfiguração do Sistema**: O sistema volta às configurações de fábrica, e qualquer personalização ou dado inserido pelo usuário será perdido, exigindo uma nova configuração completa após a reinicialização.
+- **Impacto no Funcionalidade**: O processo de reinicialização pode afetar a funcionalidade do sistema até que o usuário reconfigure todas as preferências e dados necessários para o uso adequado.

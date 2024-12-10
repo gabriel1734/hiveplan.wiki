@@ -12,25 +12,25 @@
 - Na tela inicial, ao clicar no ícone com o símbolo de um "+", o usuário será direcionado a uma tela onde poderá inserir o nome e ajustar a data e hora do agendamento.
 
 ### Entradas
-- **Cliente**: ID ou nome do cliente.
-- **Serviço**: ID ou nome do serviço.
-- **Profissional**: ID ou nome do profissional.
-- **Data**: Data do agendamento (formato: YYYY-MM-DD).
-- **Hora**: Hora do agendamento (formato: HH:MM).
+- **Cliente**: ID ou nome do cliente.  
+- **Serviço**: ID ou nome do serviço.  
+- **Profissional**: ID ou nome do profissional.  
+- **Data**: Data do agendamento (formato: YYYY-MM-DD).  
+- **Hora**: Hora do agendamento (formato: HH:MM).  
 - **Observações**: Campo opcional para adicionar informações adicionais sobre o agendamento.
 
 ### Origem
 - **Usuário**: A pessoa que está utilizando o sistema.
 
 ### Saída
-- **Confirmação**: Mensagem informando que o agendamento foi marcado com sucesso ou indicando algum erro (ex.: horário indisponível, cliente não encontrado).
+- **Confirmação**: Mensagem informando que o agendamento foi marcado com sucesso ou indicando algum erro (ex.: horário indisponível, cliente não encontrado).  
 - **Atualização da agenda**: A agenda do profissional e do cliente deve ser atualizada para refletir o novo agendamento.
 
 ### Destino
 - A informação do novo agendamento será armazenada no banco de dados do sistema e poderá ser utilizada para gerar relatórios, notificações e outras funcionalidades.
 
 ### Pós-condição
-- Um novo registro de agendamento deve ser criado no banco de dados.
+- Um novo registro de agendamento deve ser criado no banco de dados.  
 - A agenda do profissional deve ser atualizada.
 
 ### Efeitos colaterais
